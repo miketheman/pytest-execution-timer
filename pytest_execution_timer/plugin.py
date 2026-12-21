@@ -37,11 +37,11 @@ class PytestExecutionTimer:
         self.durations["pytest_collection"] = end - start
 
     @pytest.hookimpl(hookwrapper=True, tryfirst=True)
-    def pytest_collect_file(self, path, parent):
+    def pytest_collect_file(self, file_path, parent):
         start = time.time()
         yield
         end = time.time()
-        self.durations[f"pytest_collect_file:{path}"] = end - start
+        self.durations[f"pytest_collect_file:{file_path}"] = end - start
 
     @pytest.hookimpl(hookwrapper=True, tryfirst=True)
     def pytest_itemcollected(self, item):
